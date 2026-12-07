@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Data Engineer</title>
+
+  <!-- Google Fonts : Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            iceBg: '#F4F9FD',
+            iceSoft: '#EBF4FB',
+            skyBorder: '#CBE3F6',
+            azure: '#0284C7',
+            azureDark: '#0369A1',
+            skyBright: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F4F9FD;
+      color: #0F172A;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(56, 189, 248, 0.14) 0px, transparent 48%),
+        radial-gradient(at 88% 14%, rgba(2, 132, 199, 0.10) 0px, transparent 45%);
+    }
+    .card-ice {
+      background: #FFFFFF;
+      border: 1px solid #CBE3F6;
+      box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-ice:hover {
+      transform: translateY(-4px);
+      border-color: #38BDF8;
+      box-shadow: 0 18px 36px -12px rgba(2, 132, 199, 0.16);
+    }
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalPop 0.22s ease-out forwards;
+    }
+    /* Barre de défilement soignée */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EBF4FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284C7;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER                                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-[#CBE3F6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Identité -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#38BDF8] flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          DE
+        </div>
+        <div>
+          
+          <span class="block text-[11px] font-mono text-[#0284C7]">Data Engineering Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Navigation principale -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#projets" class="hover:text-[#0284C7] transition-colors">Projets (12)</a>
+        <a href="#competences" class="hover:text-[#0284C7] transition-colors">Compétences &amp; Stack</a>
+      </nav>
+
+      <!-- Lien direct GitHub -->
+      <a href="https://github.com/Webactiviti?tab=repositories"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#0284C7] bg-[#EBF4FB] hover:bg-[#0284C7] hover:text-white border border-[#CBE3F6] transition-all">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>Profil GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION BLEU CLAIR LUMINEUX                                   -->
+    <!-- ===================================================================== -->
+    <section class="pt-10 pb-8 sm:pt-14 sm:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-white via-[#F4F9FD] to-[#E1F1FD] border border-[#CBE3F6] p-7 sm:p-11 shadow-[0_18px_45px_-15px_rgba(2,132,199,0.12)]">
+          <div class="max-w-4xl">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#0284C7] border border-[#CBE3F6] shadow-sm mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              <span>Portfolio Data Engineer</span>
+            </div>
+
+            <!-- Titre impactant -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-5">
+              De la donnée brute aux architectures
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] to-[#38BDF8]">
+                Cloud, Streaming &amp; IA RAG
+              </span>
+            </h1>
+
+            <!-- Présentation du parcours -->
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+              Découverte des <strong>12 réalisations end-to-end</strong> de mon parcours Data Engineer : modélisation SQL et fiabilisation décisionnelle, bases NoSQL conteneurisées, pipelines distribués temps réel (Redpanda, Spark), orchestration moderne (Kestra, DuckDB, Airbyte, AWS) et déploiement d'applications IA génératives.
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-wrap items-center gap-3.5 mb-10">
+              <a href="#projets"
+                 class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] shadow-lg shadow-sky-500/25 transition-all">
+                <span>Explorer les 12 projets</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              </a>
+
+              <a href="https://github.com/Webactiviti?tab=repositories"
+                 class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-slate-700 bg-white hover:bg-[#EBF4FB] border border-[#CBE3F6] transition-all">
+                <svg class="w-4 h-4 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                <span>Dépôts GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3 Indicateurs Clés -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#CBE3F6]/80">
+            <div class="rounded-2xl bg-white/90 border border-[#CBE3F6] p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#EBF4FB] text-[#0284C7] flex items-center justify-center font-mono font-extrabold text-lg shrink-0">
+                12
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm sm:text-base">Projets Data &amp; IA</div>
+                <div class="text-xs text-slate-500">Parcours complet (Projets 02 à 13)</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/90 border border-[#CBE3F6] p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#EBF4FB] text-[#0284C7] flex items-center justify-center font-mono font-extrabold text-lg shrink-0">
+                04
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm sm:text-base">Pôles d'expertise</div>
+                <div class="text-xs text-slate-500">BI, NoSQL, Cloud/Streaming &amp; IA RAG</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/90 border border-[#CBE3F6] p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#EBF4FB] text-[#0284C7] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <div>
+                <div class="font-bold text-slate-900 text-sm sm:text-base">Architectures Cloud &amp; Temps Réel</div>
+                <div class="text-xs text-slate-500">Docker, Spark, Redpanda, Kestra, AWS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. FILTRES INTERACTIFS & GRILLE DES 12 PROJETS                        -->
+    <!-- ===================================================================== -->
+    <section id="projets" class="py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- En-tête de section -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-[#0284C7] font-semibold">Catalogue des réalisations</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+              Projets Data Engineering &amp; IA
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="results-count" class="text-xs sm:text-sm font-mono font-medium px-3.5 py-1.5 rounded-xl bg-white border border-[#CBE3F6] text-slate-700">
+              12 projets affichés
+            </span>
+            <button id="reset-btn" type="button" onclick="resetFilters()"
+                    class="hidden text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl bg-sky-100 text-[#0369A1] hover:bg-sky-200 transition-colors">
+              Tout afficher
+            </button>
+          </div>
+        </div>
+
+        <!-- Panneau de contrôle : Onglets Pôles + Recherche + Badges Outils -->
+        <div class="rounded-3xl bg-white border border-[#CBE3F6] p-4 sm:p-6 mb-8 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Onglets par pôle -->
+            <div id="pole-tabs" class="flex flex-wrap items-center gap-2">
+              <!-- Injecté par JS -->
+            </div>
+
+            <!-- Champ de recherche instantanée -->
+            <div class="relative w-full lg:w-80 shrink-0">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#0284C7]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+              </div>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Filtrer par outil, mot-clé..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm bg-[#F4F9FD] border border-[#CBE3F6] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:border-[#0284C7] transition-all"
+              />
+              <button id="clear-search" type="button" onclick="clearSearch()" aria-label="Effacer la recherche"
+                      class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#0284C7]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Badges cliquables rapides par outil -->
+          <div class="mt-4 pt-4 border-t border-[#EBF4FB] flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-semibold text-slate-500 mr-1">Accès rapide outils :</span>
+            <div id="quick-tools" class="flex flex-wrap gap-1.5">
+              <!-- Injecté par JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille des cartes projets (3 colonnes desktop) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cartes injectées par JS -->
+        </div>
+
+        <!-- État vide -->
+        <div id="empty-state" class="hidden rounded-3xl bg-white border border-dashed border-[#CBE3F6] p-12 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-[#EBF4FB] text-[#0284C7] mx-auto flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Aucun projet trouvé</h3>
+          <p class="text-sm text-slate-500 mt-1 mb-5">Aucun projet ne correspond aux critères sélectionnés.</p>
+          <button type="button" onclick="resetFilters()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] transition-colors">
+            Afficher tous les projets
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION COMPÉTENCES & STACK TECHNIQUE (4 BLOCS BLEU CLAIR / BLANC) -->
+    <!-- ===================================================================== -->
+    <section id="competences" class="py-12 sm:py-16 border-t border-[#CBE3F6]/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#0284C7] font-semibold">Écosystème maîtrisé</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+            Compétences &amp; Stack Technique
+          </h2>
+          <p class="text-sm text-slate-600 mt-1.5">
+            Cliquez sur une compétence pour filtrer immédiatement les projets associés.
+          </p>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 4 blocs injectés par JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-[#CBE3F6] py-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span>•</span>
+        <span>Portfolio Data Engineer — Projets 02 à 13</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#projets" class="hover:text-[#0284C7] font-medium transition-colors">Haut de page ↑</a>
+        <a href="https://github.com/Webactiviti?tab=repositories">
+         
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MODALE CENTRÉE : ÉTUDE DE CAS DÉTAILLÉE                            -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Fond assombri léger -->
+    <div class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-4xl rounded-3xl bg-white border border-[#CBE3F6] shadow-2xl overflow-hidden animate-modal">
+        
+        <!-- Header Modale -->
+        <div class="px-5 sm:px-8 py-4 bg-[#F4F9FD] border-b border-[#CBE3F6] flex items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="modal-code" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-[#0284C7] text-white">
+              P02
+            </span>
+            <span id="modal-pole" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#EBF4FB] text-[#0369A1] border border-[#CBE3F6]">
+              Data, SQL &amp; BI
+            </span>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="Fermer"
+                  class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-[#EBF4FB] transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <!-- Corps de la Modale -->
+        <div class="p-5 sm:p-8 space-y-6 max-h-[76vh] overflow-y-auto">
+          <div>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Titre du projet
+            </h3>
+            <p id="modal-summary" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+              Résumé
+            </p>
+          </div>
+
+          <!-- Architecture & Pipeline en étapes visuelles -->
+          <div class="rounded-2xl bg-[#F4F9FD] border border-[#CBE3F6] p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="text-xs font-mono uppercase tracking-wider font-semibold text-[#0284C7]">
+                Architecture &amp; Pipeline de données
+              </span>
+              <span class="text-[11px] font-mono text-slate-500">Flux End-to-End</span>
+            </div>
+            <div id="modal-pipeline" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Étapes injectées par JS -->
+            </div>
+          </div>
+
+          <!-- Contexte & Réalisations techniques -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-white border border-[#CBE3F6] p-5">
+              <h4 class="text-xs font-mono uppercase tracking-wider font-bold text-[#0284C7] mb-2.5">
+                Contexte &amp; Objectifs
+              </h4>
+              <p id="modal-context" class="text-sm text-slate-600 leading-relaxed">
+                Contexte détaillé
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-[#CBE3F6] p-5">
+              <h4 class="text-xs font-mono uppercase tracking-wider font-bold text-[#0284C7] mb-2.5">
+                Réalisations &amp; Livrables
+              </h4>
+              <ul id="modal-deliverables" class="space-y-2 text-sm text-slate-600">
+                <!-- Liste injectée par JS -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Stack complète -->
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 mb-2.5">
+              Stack technique complète
+            </h4>
+            <div id="modal-tools" class="flex flex-wrap gap-2">
+              <!-- Badges injectés par JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Modale : Précédent / Suivant + Lien GitHub -->
+        <div class="px-5 sm:px-8 py-4 bg-[#F4F9FD] border-t border-[#CBE3F6] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="modal-prev-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-[#EBF4FB] border border-[#CBE3F6] transition-colors">
+              ← Précédent
+            </button>
+            <button id="modal-next-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-[#EBF4FB] border border-[#CBE3F6] transition-colors">
+              Suivant →
+            </button>
+          </div>
+
+          <a id="modal-github-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] shadow-md shadow-sky-500/20 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" /></svg>
+            <span>Voir sur GitHub</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. SCRIPT JAVASCRIPT PUR                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // Données exhaustives des 12 projets (P02 à P13)
+    const PROJECTS = [
+      {
+        id: 2,
+        code: "P02",
+        label: "Projet 2",
+        title: "Analysez les données de systèmes éducatifs",
+        poleKey: "data-bi",
+        pole: "Data, SQL & BI",
+        summary: "Nettoyage, structuration et analyse exploratoire de fichiers CSV issus de systèmes éducatifs internationaux.",
+        context: "Exploiter des jeux de données éducatifs multi-pays au format CSV pour évaluer la qualité des données, filtrer les indicateurs pertinents et dégager des tendances exploitables.",
+        deliverables: [
+          "Audit de qualité, gestion des valeurs manquantes et nettoyage des fichiers CSV",
+          "Analyse exploratoire statistique et visuelle sous Python & Jupyter",
+          "Synthèse des indicateurs clés de performance éducative par zone géographique"
+        ],
+        pipeline: [
+          { title: "Fichiers CSV bruts", desc: "Données systèmes éducatifs" },
+          { title: "Nettoyage Python", desc: "Traitement sous Jupyter" },
+          { title: "Analyse & Synthèse", desc: "Indicateurs consolidés" }
+        ],
+        tools: ["Python", "Jupyter", "CSV"],
+        github: "https://github.com/Webactiviti/projet_2"
+      },
+      {
+        id: 3,
+        code: "P03",
+        label: "Projet 3",
+        title: "Entraînez-vous avec SQL et créez votre BDD",
+        poleKey: "data-bi",
+        pole: "Data, SQL & BI",
+        summary: "Collecte des transactions immobilières en France, suivi de l'évolution du prix au m² et conception d'un POC relationnel SQL.",
+        context: "Structurer l'ensemble des transactions immobilières françaises afin de suivre l'évolution du prix au m², identifier les régions porteuses et fournir un outil d'aide à la décision pour l'investissement.",
+        deliverables: [
+          "Conception d'un schéma relationnel SQL normalisé axé sur la qualité des données",
+          "Développement d'un Proof Of Concept (POC) validant l'architecture avant déploiement massif",
+          "Requêtes analytiques SQL pour le calcul du prix au m² et la détection des marchés porteurs"
+        ],
+        pipeline: [
+          { title: "Transactions France", desc: "Données immobilières" },
+          { title: "Modèle SQL (POC)", desc: "Base relationnelle normalisée" },
+          { title: "Aide à l'investissement", desc: "Prix/m² & Régions porteuses" }
+        ],
+        tools: ["SQL", "Python", "Jupyter"],
+        github: "https://github.com/Webactiviti/projet_3"
+      },
+      {
+        id: 4,
+        code: "P04",
+        label: "Projet 4",
+        title: "Auditez un environnement de données",
+        poleKey: "data-bi",
+        pole: "Data, SQL & BI",
+        summary: "Fiabilisation du Chiffre d'Affaires & Modélisation Data : migration d'un fichier plat OLAP vers PostgreSQL pour stabiliser PowerBI.",
+        context: "Identifier et corriger l'origine des variations rétroactives de chiffre d'affaires constatées dans PowerBI en remplaçant un fichier plat OLAP instable par un prototype relationnel.",
+        deliverables: [
+          "Prototype de base de données PostgreSQL structurée à partir de l'export OLAP",
+          "Rédaction d'un dictionnaire des données complet et modélisation relationnelle propre",
+          "Validation des indicateurs clés (Top 10 clients, CA par employé) pour fiabiliser le pilotage"
+        ],
+        pipeline: [
+          { title: "Fichier plat OLAP", desc: "Audit anomalies rétroactives" },
+          { title: "PostgreSQL POC", desc: "Schéma & Dictionnaire Data" },
+          { title: "PowerBI Fiabilisé", desc: "Top 10 clients & CA employé" }
+        ],
+        tools: ["PostgreSQL", "PowerBI", "Python", "Jupyter", "SQL"],
+        github: "https://github.com/Webactiviti/projet_4"
+      },
+      {
+        id: 5,
+        code: "P05",
+        label: "Projet 5",
+        title: "Maintenez et documentez un système de stockage sécurisé",
+        poleKey: "nosql",
+        pole: "Bases de données & NoSQL",
+        summary: "Déploiement, sécurisation, maintenance et documentation complète d'une base de données NoSQL MongoDB sous Docker.",
+        context: "Garantir la sécurité, la persistance et la maintenabilité d'un environnement de stockage NoSQL conteneurisé utilisé par des scripts applicatifs Python.",
+        deliverables: [
+          "Conteneurisation de MongoDB avec Docker et gestion sécurisée des volumes",
+          "Mise en place de l'authentification, des droits d'accès et des bonnes pratiques de sécurité",
+          "Documentation technique complète d'administration et d'exploitation via Python"
+        ],
+        pipeline: [
+          { title: "Conteneur Docker", desc: "Isolation & Persistance" },
+          { title: "MongoDB Sécurisé", desc: "Auth, Rôles & Indexation" },
+          { title: "Scripts Python & Docs", desc: "Maintenance & Exploitation" }
+        ],
+        tools: ["Python", "Docker", "MongoDB"],
+        github: "https://github.com/Webactiviti/projet_5"
+      },
+      {
+        id: 6,
+        code: "P06",
+        label: "Projet 6",
+        title: "Anticipez les besoins en consommation de bâtiments",
+        poleKey: "cloud-streaming",
+        pole: "Cloud, Streaming & Orchestration",
+        summary: "Analyse exploratoire, nettoyage de fichiers CSV et développement de modèles prédictifs pour estimer la consommation énergétique.",
+        context: "Modéliser et anticiper les besoins énergétiques d'un parc de bâtiments à partir de leurs caractéristiques techniques et relevés historiques au format CSV.",
+        deliverables: [
+          "Analyse exploratoire approfondie (EDA) et nettoyage rigoureux des fichiers CSV",
+          "Ingénierie des variables (feature engineering) et entraînement de modèles prédictifs",
+          "Évaluation des performances pour l'estimation fiable de la consommation"
+        ],
+        pipeline: [
+          { title: "Données Bâtiments CSV", desc: "Nettoyage & EDA" },
+          { title: "Machine Learning", desc: "Modèles prédictifs Python" },
+          { title: "Estimation Énergie", desc: "Prévisions consommation" }
+        ],
+        tools: ["Python", "Machine Learning", "CSV", "Jupyter"],
+        github: "https://github.com/Webactiviti/projet-6"
+      },
+      {
+        id: 7,
+        code: "P07",
+        label: "Projet 7",
+        title: "Concevez et analysez une base de données NoSQL",
+        poleKey: "nosql",
+        pole: "Bases de données & NoSQL",
+        summary: "Déploiement automatisé de MongoDB sous Docker, collecte des locations courte durée à Paris (été 2024) et analyse JSON.",
+        context: "Automatiser le déploiement d'une base NoSQL sécurisée et ingérer les données des locations saisonnières à Paris durant l'été 2024 pour en analyser les dynamiques.",
+        deliverables: [
+          "Déploiement entièrement automatisé d'une instance MongoDB sécurisée sous Docker",
+          "Scripts Python d'extraction, préparation et ingestion de documents JSON",
+          "Exploration, requêtage et visualisation des collections via MongoDB Compass"
+        ],
+        pipeline: [
+          { title: "Données Paris Été 2024", desc: "Collecte via scripts Python" },
+          { title: "Docker + MongoDB", desc: "Déploiement automatisé" },
+          { title: "MongoDB Compass", desc: "Ingestion & Analyse JSON" }
+        ],
+        tools: ["Python", "Docker", "MongoDB", "MongoDB Compass"],
+        github: "https://github.com/Webactiviti/projet_7"
+      },
+      {
+        id: 8,
+        code: "P08",
+        label: "Projet 8",
+        title: "Construisez et testez une infrastructure de données",
+        poleKey: "cloud-streaming",
+        pole: "Cloud, Streaming & Orchestration",
+        summary: "Architecture d'ingestion de données météorologiques avec Airbyte, Docker, PostgreSQL et déploiement Cloud sur AWS.",
+        context: "Concevoir, déployer et tester une infrastructure de données moderne capable de synchroniser automatiquement des flux météo vers un environnement Cloud.",
+        deliverables: [
+          "Configuration des pipelines d'ingestion EL avec Airbyte",
+          "Orchestration locale conteneurisée sous Docker avec base relationnelle Postgres",
+          "Déploiement et validation de l'infrastructure sur le Cloud AWS"
+        ],
+        pipeline: [
+          { title: "Flux Météo", desc: "Ingestion via Airbyte" },
+          { title: "Docker + Postgres", desc: "Stockage & Tests qualité" },
+          { title: "Cloud AWS", desc: "Infrastructure déployée" }
+        ],
+        tools: ["Python", "Docker", "Airbyte", "PostgreSQL", "AWS"],
+        github: "https://github.com/Webactiviti/projet_8"
+      },
+      {
+        id: 9,
+        code: "P09",
+        label: "Projet 9",
+        title: "Modélisez une infrastructure dans le cloud",
+        poleKey: "cloud-streaming",
+        pole: "Cloud, Streaming & Orchestration",
+        summary: "Analyse de flux temps réel avec Redpanda, architecture hybride sécurisée, estimation des coûts et traitement massif Spark.",
+        context: "Modéliser une infrastructure hybride haute performance capable d'ingérer et traiter des flux massifs en temps réel tout en sécurisant les transferts et en chiffrant les coûts.",
+        deliverables: [
+          "Streaming temps réel avec Redpanda et sécurisation des flux de données sensibles",
+          "Traitement distribué de données massives sous Apache Spark et persistance MySQL",
+          "Modélisation d'architecture hybride et estimation des coûts initiaux et récurrents"
+        ],
+        pipeline: [
+          { title: "Redpanda Streaming", desc: "Flux temps réel sécurisés" },
+          { title: "Apache Spark", desc: "Traitement distribué massif" },
+          { title: "MySQL & Chiffrage Coûts", desc: "Persistance & Architecture" }
+        ],
+        tools: ["Python", "Docker", "Redpanda", "Spark", "MySQL"],
+        github: "https://github.com/Webactiviti/projet_9"
+      },
+      {
+        id: 10,
+        code: "P10",
+        label: "Projet 10",
+        title: "Mettez en place un pipeline d'orchestration des flux",
+        poleKey: "cloud-streaming",
+        pole: "Cloud, Streaming & Orchestration",
+        summary: "Automatisation et orchestration déclarative de workflows de données avec Kestra, Python, Docker et DuckDB.",
+        context: "Mettre en œuvre un orchestrateur moderne pour planifier, exécuter et superviser les tâches d'ingestion et de transformation analytique de bout en bout.",
+        deliverables: [
+          "Création des flux déclaratifs (YAML) et gestion des dépendances sous Kestra",
+          "Exécution isolée des traitements Python au sein de conteneurs Docker",
+          "Stockage et requêtage analytique ultra-rapide dans DuckDB"
+        ],
+        pipeline: [
+          { title: "Orchestrateur Kestra", desc: "Planification & Supervision" },
+          { title: "Tasks Python / Docker", desc: "Exécution des pipelines" },
+          { title: "DuckDB", desc: "Base analytique performante" }
+        ],
+        tools: ["Python", "Docker", "Kestra", "DuckDB"],
+        github: "https://github.com/Webactiviti/projet_10Bis"
+      },
+      {
+        id: 11,
+        code: "P11",
+        label: "Projet 11",
+        title: "Concevez et déployez un système RAG",
+        poleKey: "ia-apps",
+        pole: "IA Générative (RAG) & Apps",
+        summary: "Solution complète de Génération Augmentée par Récupération (RAG) dédiée à l'exploration et à la recommandation d'événements culturels.",
+        context: "Permettre aux utilisateurs de rechercher et recevoir des recommandations d'événements culturels en langage naturel grâce à une architecture RAG fiable.",
+        deliverables: [
+          "Récupération dynamique des événements culturels via l'API OpenAgenda",
+          "Génération d'embeddings sémantiques avec l'API Hugging Face",
+          "Synthèse et recommandation contextualisée via l'API Google AI LLM sous Docker"
+        ],
+        pipeline: [
+          { title: "API OpenAgenda", desc: "Collecte événements culturels" },
+          { title: "API Hugging Face", desc: "Indexation & Recherche RAG" },
+          { title: "API Google AI LLM", desc: "Recommandation intelligente" }
+        ],
+        tools: ["Python", "Docker", "RAG", "API OpenAgenda", "API Google AI LLM", "API Hugging Face"],
+        github: "https://github.com/Webactiviti/projet_11"
+      },
+      {
+        id: 12,
+        code: "P12",
+        label: "Projet 12",
+        title: "Gérez un projet d'infrastructure",
+        poleKey: "ia-apps",
+        pole: "IA Générative (RAG) & Apps",
+        summary: "Client lourd Java/JavaFX envoyant des fichiers EEG (.XDF) vers un pipeline cloud : filtrage du signal, graphes HTML et rapport PDF.",
+        context: "Concevoir une chaîne complète reliant un poste client de bureau à un pipeline cloud pour traiter des signaux cérébraux EEG et restituer des rapports exploitables.",
+        deliverables: [
+          "Application client Java / JavaFX avec base embarquée H2 pour l'envoi de fichiers XDF (EEG)",
+          "Pipeline cloud Python/Docker assurant la réception, le filtrage et l'archivage DuckDB",
+          "Génération automatisée de graphes HTML et d'un rapport PDF renvoyés sur le poste client"
+        ],
+        pipeline: [
+          { title: "Client Java / JavaFX + H2", desc: "Envoi fichier EEG (.XDF)" },
+          { title: "Pipeline Cloud Docker", desc: "Filtrage Python & DuckDB" },
+          { title: "Restitution Client", desc: "Graphes HTML & Rapport PDF" }
+        ],
+        tools: ["Python", "Docker", "Java / JavaFX", "H2", "DuckDB"],
+        github: "https://github.com/Webactiviti/projet_12"
+      },
+      {
+        id: 13,
+        code: "P13",
+        label: "Projet 13",
+        title: "Passez votre système IA du POC au MVP",
+        poleKey: "ia-apps",
+        pole: "IA Générative (RAG) & Apps",
+        summary: "Évolution du système RAG (Projet 11) vers un MVP : mémoire de l'historique utilisateur, adaptation géographique et monitoring.",
+        context: "Industrialiser le prototype RAG culturel en intégrant la personnalisation avancée (mémoire + géolocalisation) et un suivi complet de la qualité de service.",
+        deliverables: [
+          "Exploitation de l'historique conversationnel pour des recommandations ultra-personnalisées",
+          "Adaptation dynamique des réponses du chatbot selon la géolocalisation de l'utilisateur",
+          "Système complet de monitoring mesurant l'efficacité technique et la satisfaction utilisateur"
+        ],
+        pipeline: [
+          { title: "Historique & Géoloc", desc: "Contexte utilisateur dynamique" },
+          { title: "Moteur RAG MVP", desc: "Recommandations sur-mesure" },
+          { title: "Monitoring Complet", desc: "Efficacité & Satisfaction" }
+        ],
+        tools: ["Python", "RAG", "Géolocalisation", "Monitoring"],
+        github: "https://github.com/Webactiviti/projet_13"
+      }
+    ];
+
+    // Configuration des onglets par pôle
+    const POLES = [
+      { key: "all", label: "Tous les projets", count: PROJECTS.length },
+      { key: "data-bi", label: "Data, SQL & BI", count: PROJECTS.filter(p => p.poleKey === "data-bi").length },
+      { key: "nosql", label: "Bases de données & NoSQL", count: PROJECTS.filter(p => p.poleKey === "nosql").length },
+      { key: "cloud-streaming", label: "Cloud, Streaming & Orchestration", count: PROJECTS.filter(p => p.poleKey === "cloud-streaming").length },
+      { key: "ia-apps", label: "IA Générative (RAG) & Apps", count: PROJECTS.filter(p => p.poleKey === "ia-apps").length }
+    ];
+
+    // Badges cliquables rapides demandés
+    const QUICK_TOOLS = [
+      { label: "Python", query: "Python" },
+      { label: "Docker", query: "Docker" },
+      { label: "SQL / PostgreSQL", query: "SQL" },
+      { label: "MongoDB", query: "MongoDB" },
+      { label: "Spark", query: "Spark" },
+      { label: "Redpanda", query: "Redpanda" },
+      { label: "Kestra", query: "Kestra" },
+      { label: "DuckDB", query: "DuckDB" },
+      { label: "AWS", query: "AWS" },
+      { label: "RAG", query: "RAG" }
+    ];
+
+    // 4 Blocs de Compétences & Stack Technique
+    const SKILL_BLOCKS = [
+      {
+        title: "Langages & Data Science",
+        subtitle: "Analyse exploratoire, modélisation statistique et développement applicatif",
+        tools: ["Python", "SQL", "Java / JavaFX", "Jupyter", "Machine Learning", "CSV"]
+      },
+      {
+        title: "Bases de données SQL & NoSQL",
+        subtitle: "Modélisation relationnelle, stockage orienté documents et analytique embarqué",
+        tools: ["PostgreSQL", "MySQL", "MongoDB", "MongoDB Compass", "DuckDB", "H2"]
+      },
+      {
+        title: "Big Data, Streaming & Orchestration",
+        subtitle: "Ingestion automatisée, traitement distribué temps réel et pilotage BI",
+        tools: ["Spark", "Redpanda", "Kestra", "Airbyte", "PowerBI"]
+      },
+      {
+        title: "Cloud, Conteneurisation & IA / RAG",
+        subtitle: "Déploiement reproductible, pipelines LLM et observabilité en production",
+        tools: ["Docker", "AWS", "RAG", "API Google AI LLM", "API Hugging Face", "API OpenAgenda", "Monitoring"]
+      }
+    ];
+
+    // État courant des filtres
+    let activePole = "all";
+    let searchQuery = "";
+
+    // Rendu des onglets par pôle
+    function renderPoleTabs() {
+      const container = document.getElementById("pole-tabs");
+      container.innerHTML = POLES.map(pole => {
+        const isActive = activePole === pole.key;
+        const btnStyle = isActive
+          ? "bg-[#0284C7] text-white border-[#0284C7] shadow-md shadow-sky-500/20"
+          : "bg-[#F4F9FD] text-slate-700 border-[#CBE3F6] hover:bg-[#EBF4FB] hover:text-[#0284C7]";
+        const badgeStyle = isActive
+          ? "bg-white/20 text-white"
+          : "bg-white text-[#0284C7] border border-[#CBE3F6]";
+
+        return `
+          <button type="button" onclick="selectPole('${pole.key}')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${btnStyle}">
+            <span>${pole.label}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono ${badgeStyle}">${pole.count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Rendu des badges rapides par outil
+    function renderQuickTools() {
+      const container = document.getElementById("quick-tools");
+      container.innerHTML = QUICK_TOOLS.map(item => {
+        const isSelected = searchQuery.trim().toLowerCase() === item.query.toLowerCase();
+        const style = isSelected
+          ? "bg-[#0284C7] text-white border-[#0284C7] font-semibold"
+          : "bg-[#F4F9FD] text-slate-700 border-[#CBE3F6] hover:bg-[#EBF4FB] hover:text-[#0284C7]";
+
+        return `
+          <button type="button" onclick="toggleToolFilter('${item.query}')"
+                  class="px-3 py-1 rounded-xl text-xs font-mono border transition-all cursor-pointer ${style}">
+            ${item.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Filtrage combiné (pôle + recherche texte/outil)
+    function getFilteredProjects() {
+      return PROJECTS.filter(project => {
+        const matchPole = activePole === "all" || project.poleKey === activePole;
+        if (!matchPole) return false;
+
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase().trim();
+
+        return (
+          project.title.toLowerCase().includes(q) ||
+          project.summary.toLowerCase().includes(q) ||
+          project.context.toLowerCase().includes(q) ||
+          project.code.toLowerCase().includes(q) ||
+          project.label.toLowerCase().includes(q) ||
+          project.tools.some(t => t.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    // Rendu de la grille de projets
+    function renderProjects() {
+      const list = getFilteredProjects();
+      const grid = document.getElementById("projects-grid");
+      const empty = document.getElementById("empty-state");
+      const countEl = document.getElementById("results-count");
+      const resetBtn = document.getElementById("reset-btn");
+
+      countEl.textContent = `${list.length} projet${list.length > 1 ? "s" : ""} affiché${list.length > 1 ? "s" : ""}`;
+
+      if (activePole !== "all" || searchQuery.trim() !== "") {
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(project => `
+        <article class="card-ice rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <!-- Ligne supérieure : Numéro P02..P13 + Badge Pôle -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-xl font-mono text-xs font-bold bg-[#EBF4FB] text-[#0284C7] border border-[#CBE3F6]">
+                ${project.code}
+              </span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F4F9FD] text-[#0369A1] border border-[#CBE3F6]">
+                ${project.pole}
+              </span>
+            </div>
+
+            <!-- Titre -->
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-2.5">
+              <button type="button" onclick="openModal(${project.id})"
+                      class="text-left hover:text-[#0284C7] transition-colors focus:outline-none">
+                ${project.title}
+              </button>
+            </h3>
+
+            <!-- Résumé concis -->
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              ${project.summary}
+            </p>
+          </div>
+
+          <div>
+            <!-- Tags d'outils -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${project.tools.map(tool => `
+                <button type="button" onclick="toggleToolFilter('${tool}')"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#F4F9FD] text-slate-700 border border-[#CBE3F6]/80 hover:bg-[#EBF4FB] hover:text-[#0284C7] transition-colors">
+                  ${tool}
+                </button>
+              `).join("")}
+            </div>
+
+            <!-- Pied de carte : Étude de cas + Dépôt GitHub -->
+            <div class="pt-4 border-t border-[#EBF4FB] flex items-center justify-between gap-3">
+              <button type="button" onclick="openModal(${project.id})"
+                      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors">
+                <span>Voir l'étude de cas</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <a href="${project.github}" target="_blank" rel="noopener noreferrer"
+                 title="Ouvrir le dépôt GitHub (${project.label})"
+                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-slate-700 bg-[#F4F9FD] hover:bg-[#0284C7] hover:text-white border border-[#CBE3F6] transition-all">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Rendu des 4 blocs de compétences
+    function renderSkills() {
+      const container = document.getElementById("skills-grid");
+      container.innerHTML = SKILL_BLOCKS.map(block => `
+        <div class="rounded-3xl bg-white border border-[#CBE3F6] p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900">${block.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">${block.subtitle}</p>
+          <div class="flex flex-wrap gap-2">
+            ${block.tools.map(tool => {
+              const usageCount = PROJECTS.filter(p => p.tools.some(t => t.toLowerCase() === tool.toLowerCase())).length;
+              return `
+                <button type="button" onclick="jumpToSkillFilter('${tool}')"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#F4F9FD] text-slate-800 border border-[#CBE3F6] hover:bg-[#0284C7] hover:text-white hover:border-[#0284C7] transition-all cursor-pointer">
+                  <span>${tool}</span>
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-white text-[#0284C7] border border-[#CBE3F6]">${usageCount}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Actions interactives
+    function selectPole(poleKey) {
+      activePole = poleKey;
+      renderPoleTabs();
+      renderProjects();
+    }
+
+    function toggleToolFilter(tool) {
+      const input = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search");
+
+      if (searchQuery.trim().toLowerCase() === tool.toLowerCase()) {
+        searchQuery = "";
+        input.value = "";
+        clearBtn.classList.add("hidden");
+      } else {
+        searchQuery = tool;
+        input.value = tool;
+        clearBtn.classList.remove("hidden");
+      }
+
+      renderQuickTools();
+      renderProjects();
+    }
+
+    function jumpToSkillFilter(tool) {
+      activePole = "all";
+      searchQuery = tool;
+      const input = document.getElementById("search-input");
+      input.value = tool;
+      document.getElementById("clear-search").classList.remove("hidden");
+      renderPoleTabs();
+      renderQuickTools();
+      renderProjects();
+      document.getElementById("projets").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-search").classList.add("hidden");
+      renderQuickTools();
+      renderProjects();
+    }
+
+    function resetFilters() {
+      activePole = "all";
+      clearSearch();
+      renderPoleTabs();
+      renderProjects();
+    }
+
+    // Modale Étude de Cas (avec navigation Précédent / Suivant intégrée)
+    function openModal(projectId) {
+      const idx = PROJECTS.findIndex(p => p.id === projectId);
+      if (idx === -1) return;
+
+      const project = PROJECTS[idx];
+
+      document.getElementById("modal-code").textContent = `${project.code} • ${project.label}`;
+      document.getElementById("modal-pole").textContent = project.pole;
+      document.getElementById("modal-title").textContent = project.title;
+      document.getElementById("modal-summary").textContent = project.summary;
+      document.getElementById("modal-context").textContent = project.context;
+
+      // Étapes visuelles du pipeline
+      document.getElementById("modal-pipeline").innerHTML = project.pipeline.map((step, index) => `
+        <div class="rounded-xl bg-white border border-[#CBE3F6] p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">Étape 0${index + 1}</span>
+            <span class="text-xs font-mono text-[#38BDF8]">${index < 2 ? "→" : "✓"}</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900">${step.title}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${step.desc}</div>
+        </div>
+      `).join("");
+
+      // Réalisations techniques
+      document.getElementById("modal-deliverables").innerHTML = project.deliverables.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      // Stack complète
+      document.getElementById("modal-tools").innerHTML = project.tools.map(tool => `
+        <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#EBF4FB] text-[#0369A1] border border-[#CBE3F6]">
+          ${tool}
+        </span>
+      `).join("");
+
+      // Lien GitHub direct
+      document.getElementById("modal-github-btn").href = project.github;
+
+      // Boutons Précédent / Suivant fiables dans le footer de la modale
+      const prevProject = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+      const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+
+      const prevBtn = document.getElementById("modal-prev-btn");
+      prevBtn.textContent = `← ${prevProject.code}`;
+      prevBtn.onclick = () => openModal(prevProject.id);
+
+      const nextBtn = document.getElementById("modal-next-btn");
+      nextBtn.textContent = `${nextProject.code} →`;
+      nextBtn.onclick = () => openModal(nextProject.id);
+
+      document.getElementById("project-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("project-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // Écouteurs d'événements
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById("clear-search");
+      if (searchQuery.trim() !== "") {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderQuickTools();
+      renderProjects();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    // Initialisation au chargement
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPoleTabs();
+      renderQuickTools();
+      renderProjects();
+      renderSkills();
+    });
+  </script>
+</body>
+</html>

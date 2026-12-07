@@ -14,4 +14,5 @@ projet_13
 
 
 └── README.md                                       # Documentation du projet
+└── portfolio_data_engineer.html                    # Portefolio de la formation
 ```
