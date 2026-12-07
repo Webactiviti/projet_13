@@ -6,6 +6,9 @@ En attente de réalisation.....
 # Description 
 
 
+#Accés portfolio 
+( faire unclic droit pour ouvrir dans un nouvel onglet)
+
 
 [Voir mon portfolio en ligne](https://www.webactiviti.com/index.html)
 
